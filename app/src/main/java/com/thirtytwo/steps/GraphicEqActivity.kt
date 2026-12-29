@@ -38,8 +38,17 @@ class GraphicEqActivity : AppCompatActivity() {
         volumeController = VolumeController.getInstance(this)
         dp = volumeController.startCalibration()
 
+        findViewById<View>(R.id.btn_cancel).setOnClickListener {
+            it.performHapticFeedback(android.view.HapticFeedbackConstants.CONTEXT_CLICK)
+            volumeController.stopCalibration()
+            finish()
+        }
+
         if (dp == null) {
             findViewById<TextView>(R.id.eq_title).text = "Error: service not running"
+            findViewById<View>(R.id.eq_view).visibility = View.GONE
+            findViewById<View>(R.id.btn_reset).visibility = View.GONE
+            findViewById<View>(R.id.btn_save).visibility = View.GONE
             return
         }
 
@@ -64,12 +73,6 @@ class GraphicEqActivity : AppCompatActivity() {
         findViewById<View>(R.id.btn_save).setOnClickListener {
             it.performHapticFeedback(android.view.HapticFeedbackConstants.CONTEXT_CLICK)
             save()
-        }
-
-        findViewById<View>(R.id.btn_cancel).setOnClickListener {
-            it.performHapticFeedback(android.view.HapticFeedbackConstants.CONTEXT_CLICK)
-            volumeController.stopCalibration()
-            finish()
         }
     }
 
